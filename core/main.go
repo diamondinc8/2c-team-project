@@ -12,6 +12,7 @@ func main() {
 	})
 	http.HandleFunc("/test", func(w http.ResponseWriter, r *http.Request) {
 		fmt.Fprintln(w, "работает")
+		fmt.Fprintln(w, "working")
 	})
 
 	log.Println("Core started on :8080")
