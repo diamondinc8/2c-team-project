@@ -1,11 +1,12 @@
 CREATE TABLE tasks (
     id BIGSERIAL PRIMARY KEY,
 
-    board_id BIGINT NOT NULL REFERENCES boards(id) ON DELETE CASCADE,
+    column_id BIGINT NOT NULL REFERENCES columns(id) ON DELETE CASCADE,
 
     task_title VARCHAR(255) NOT NULL,
     task_description TEXT,
 
+    is_end BOOLEAN,
     deadline TIMESTAMPTZ,
     
     created_at TIMESTAMPTZ DEFAULT NOW(),

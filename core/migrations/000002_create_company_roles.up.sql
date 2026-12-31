@@ -13,5 +13,5 @@ CREATE TABLE company_roles (
     created_at TIMESTAMPTZ DEFAULT NOW(),
     updated_at TIMESTAMPTZ DEFAULT NOW(),
 
-    CONSTRAINT unique_user_project UNIQUE (user_id, company_id)
+    CONSTRAINT unique_company_role UNIQUE (role_name, user_id, company_id)
 );
