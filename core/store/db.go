@@ -12,7 +12,7 @@ import (
 
 func NewPostgresDb(conf *config.Config) (*sql.DB, error) {
 	dsn := conf.DatabaseUrl()
-	db, err := sql.Open("postres", dsn)
+	db, err := sql.Open("postgres", dsn)
 	if err != nil {
 		return nil, fmt.Errorf("failed to open database: %w", err)
 	}
