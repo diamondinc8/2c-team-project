@@ -6,5 +6,5 @@ CREATE TABLE columns (
     created_at TIMESTAMPTZ DEFAULT NOW(),
     updated_at TIMESTAMPTZ DEFAULT NOW(),
 
-    CONSTRAINT unique_project UNIQUE (project_name, company_id)
+    CONSTRAINT unique_column_name UNIQUE (column_name, board_id)
 );
