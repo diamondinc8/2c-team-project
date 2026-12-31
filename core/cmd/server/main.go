@@ -2,15 +2,25 @@ package main
 
 import (
 	"2c-team-project/core/config"
+	"2c-team-project/core/router"
 	"2c-team-project/core/store"
 	"log"
 	"net/http"
 )
 
-func healthHandler(w http.ResponseWriter, r *http.Request) {
-	w.WriteHeader(http.StatusOK)
-	w.Write([]byte("OK"))
-}
+// func healthHandler(db *sql.DB) http.HandlerFunc {
+// 	return func(w http.ResponseWriter, r *http.Request) {
+// 		user, err := store.GetUserByID(db, 1)
+// 		if err != nil {
+// 			http.Error(w, "Database error", http.StatusInternalServerError)
+// 			return
+// 		}
+
+// 		w.Header().Set("Content-Type", "application/json")
+// 		w.WriteHeader(http.StatusOK)
+// 		json.NewEncoder(w).Encode(user)
+// 	}
+// }
 
 func main() {
 	conf, err := config.New()
@@ -25,13 +35,14 @@ func main() {
 		return
 	}
 
-	http.HandleFunc("/health", healthHandler)
+	// http.HandleFunc("/health", healthHandler(database))
+	mux := router.NewRouter(database)
 
 	log.Println("Core started on :8080")
 
-	err3 := http.ListenAndServe(":8080", nil)
+	err3 := http.ListenAndServe(":8080", mux)
 	if err3 != nil {
-		log.Fatal(err3)
+		log.Fatal(err)
 	}
 
 	defer database.Close()
